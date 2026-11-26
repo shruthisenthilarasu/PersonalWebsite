@@ -1430,8 +1430,8 @@
 
   // mode: ?mode= link wins, then the viewer's last choice
   const TAGLINES = {
-    whimsical: 'for the girls who want whimsy ✿',
-    technical: 'for the tech bros who want the deep dive ⌘'
+    whimsical: 'for the daydreamers who want whimsy ✿',
+    technical: 'for the tinkerers who want the deep dive ⌘'
   };
   // older links (?mode=recruiter / builder / story) still land somewhere sensible
   const ALIASES = { story: 'whimsical', recruiter: 'technical', builder: 'technical' };
@@ -1773,7 +1773,7 @@
     { label: 'email', hint: 'shruthi.senth@gmail.com', run: () => { location.href = 'mailto:shruthi.senth@gmail.com'; } },
     { label: 'copy email', hint: 'to clipboard', run: () => { try { navigator.clipboard.writeText('shruthi.senth@gmail.com'); } catch (e) {} } },
     { label: 'open github', hint: 'new tab', run: () => window.open('https://github.com/shruthisenthilarasu', '_blank') },
-    { label: 'mode whimsical', hint: 'for the girls who want whimsy', run: () => setMode('whimsical', true) }
+    { label: 'mode whimsical', hint: 'for the daydreamers who want whimsy', run: () => setMode('whimsical', true) }
   ];
   let cmdkMatches = [], cmdkIndex = 0, cmdkReturn = null;
   function paintCmdk() {
