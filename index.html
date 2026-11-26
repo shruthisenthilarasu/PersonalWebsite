@@ -1875,12 +1875,12 @@
   const feed = document.getElementById('arcFeed'), kEl = document.getElementById('arcK'), vEl = document.getElementById('arcV'), pipsEl = document.getElementById('arcPips');
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = 17;
-  const gh = { commits: '180+', repos: '30' };
+  const gh = { repos: '30' };  // contributions are hard-coded: the public API can't see private repos
 
   // Every fact here is already true elsewhere on the site. Keep it that way.
   const FACTS = [
     ['clients', () => '10+ small businesses and nonprofits helped with custom software.'],
-    ['github', () => gh.commits + ' commits pushed to public GitHub repos.'],
+    ['github', () => '390 GitHub contributions in the last year, private client repos included.'],
     ['right now', () => '2 live client engagements: a storefront rebuild and a property intelligence platform.'],
     ['interested in', () => 'AI adoption inside organizations: how real teams actually start using it.'],
     ['repos', () => gh.repos + ' public repos, from a Unix shell in C to an offline-first safety map.'],
@@ -1898,17 +1898,13 @@
   // live GitHub numbers, cached for the visit; the fallbacks stay if anything fails
   (async () => {
     try {
-      const c = JSON.parse(sessionStorage.getItem('ghStats') || 'null');
+      const c = JSON.parse(sessionStorage.getItem('ghStats2') || 'null');
       if (c) { Object.assign(gh, c); return; }
     } catch (e) {}
     try {
-      const [u, q] = await Promise.all([
-        fetch('https://api.github.com/users/shruthisenthilarasu').then(r => r.ok ? r.json() : null),
-        fetch('https://api.github.com/search/commits?q=author:shruthisenthilarasu&per_page=1', { headers: { Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : null)
-      ]);
+      const u = await fetch('https://api.github.com/users/shruthisenthilarasu').then(r => r.ok ? r.json() : null);
       if (u && Number.isFinite(u.public_repos)) gh.repos = String(u.public_repos);
-      if (q && Number.isFinite(q.total_count) && q.total_count > 0) gh.commits = q.total_count.toLocaleString();
-      try { sessionStorage.setItem('ghStats', JSON.stringify(gh)); } catch (e) {}
+      try { sessionStorage.setItem('ghStats2', JSON.stringify(gh)); } catch (e) {}
     } catch (e) {}
   })();
 
