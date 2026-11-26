@@ -77,9 +77,6 @@
   .hero-link:hover { border-color: var(--blue); }
   .hero-link .arr { transition: transform 0.3s ease; display: inline-block; }
   .hero-link:hover .arr { transform: translateX(4px); }
-  .hero-illustration { position: absolute; right: 1vw; top: 50%; transform: translateY(-50%); width: 62vw; z-index: 1; pointer-events: none; opacity: 0; animation: heroFadeIn 1.4s ease forwards 0.5s; -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.05) 7%, rgba(0,0,0,0.45) 18%, black 30%, black 80%, transparent 98%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.05) 7%, rgba(0,0,0,0.45) 18%, black 30%, black 80%, transparent 98%); }
-  .hero-illustration svg { width: 100%; display: block; }
-  .hero-illustration img { width: 100%; display: block; mix-blend-mode: multiply; }
   .hero-scroll { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0; animation: fadeIn 1s ease forwards 1.6s; z-index: 2; }
   .scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--blue), transparent); animation: pulse 2.5s ease infinite; }
 
@@ -517,6 +514,47 @@
     [data-mode="whimsical"] .project-card::after, [data-mode="whimsical"] .contact-card::after { transition: none; }
   }
 
+  /* ARCADE: the hero snake game */
+  .arcade { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); width: min(360px, 34vw); background: rgba(255,255,255,0.92); border: 1px solid var(--border-strong); box-shadow: 0 22px 48px -28px rgba(43,108,176,0.45); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; opacity: 0; animation: fadeIn 1.2s ease forwards 0.6s; }
+  .arcade::before { content: ''; position: absolute; inset: -7px; border: 1px dashed rgba(43,108,176,0.22); pointer-events: none; }
+  .arc-top { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.8rem; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); border-bottom: 1px solid var(--border); }
+  .arc-title { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--blue); font-weight: 600; }
+  .arc-led { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(56,161,105,0.15); }
+  .arc-score b { color: var(--text); font-weight: 600; }
+  .arc-sep { margin: 0 0.45rem; opacity: 0.5; }
+  .arc-screen { position: relative; aspect-ratio: 1; background: var(--bg); }
+  .arc-screen canvas { display: block; width: 100%; height: 100%; }
+  .arcade.playing .arc-screen { touch-action: none; }
+  .arc-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; border: 0; background: rgba(248,250,252,0.2); cursor: pointer; font: inherit; color: var(--blue); text-align: center; transition: background 0.2s; }
+  .arc-start:hover { background: rgba(248,250,252,0.35); }
+  .arc-start:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }
+  .arc-big { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.5rem 0.9rem; background: var(--white); border: 1px solid var(--blue); box-shadow: 3px 3px 0 rgba(43,108,176,0.25); }
+  .arc-sub { font-size: 0.66rem; line-height: 1.6; color: var(--text-muted); letter-spacing: 0.04em; background: rgba(255,255,255,0.85); padding: 0.2rem 0.5rem; }
+  .arcade.playing .arc-start { display: none; }
+  .arc-feed { padding: 0.75rem 0.9rem 0.85rem; border-top: 1px solid var(--border); min-height: 5.6rem; }
+  .arc-k { display: block; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 0.3rem; }
+  .arc-v { font-family: 'Newsreader', serif; font-size: 1rem; line-height: 1.35; color: var(--text); }
+  .arc-v a { color: var(--blue); }
+  .arc-feed.pop .arc-v, .arc-feed.pop .arc-k { animation: arcPop 0.45s ease; }
+  @keyframes arcPop { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+  .arc-pips { display: flex; gap: 4px; margin-top: 0.6rem; }
+  .arc-pips i { width: 8px; height: 8px; border: 1px solid rgba(43,108,176,0.45); }
+  .arc-pips i.on { background: var(--teal); border-color: var(--teal); }
+  .arc-pad { display: none; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 40px); gap: 6px; justify-content: center; padding: 0.7rem 0 0.2rem; border-top: 1px solid var(--border); }
+  .arc-pad button { border: 1px solid var(--border-strong); background: var(--white); color: var(--blue); font-size: 0.8rem; border-radius: 6px; touch-action: manipulation; }
+  .arc-pad button:active { background: rgba(43,108,176,0.1); }
+  .arc-pad [data-dir="up"] { grid-column: 2; }
+  .arc-pad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+  .arc-pad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+  .arc-pad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+  @media (pointer: coarse) { .arc-pad { display: grid; } }
+  @media (max-width: 1040px) {
+    #hero { padding: 6.5rem 0 4rem; }
+    .hero-scroll { display: none; }
+    .arcade { position: relative; right: auto; top: auto; transform: none; width: min(380px, 100%); margin-top: 2.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arcade { animation: none; opacity: 1; } .arc-feed.pop .arc-v, .arc-feed.pop .arc-k { animation: none; } }
+
   /* RESPONSIVE */
   @media (max-width: 900px) {
     .doodle.d4 { display: none; }
@@ -533,8 +571,7 @@
     nav { padding: 1.1rem 1.5rem; }
     .wrap { padding: 0 1.5rem; }
     .hero-inner { padding: 0 1.5rem; }
-    .hero-illustration { display: none; }
-    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.8rem; text-align: center; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.8rem; text-align: center; }
     .about-layout { grid-template-columns: 1fr; gap: 3rem; }
     .projects-grid { grid-template-columns: 1fr 1fr; }
     .writing-layout { grid-template-columns: 1fr; gap: 3rem; }
@@ -595,200 +632,6 @@
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-illustration">
-    <svg viewBox="0 0 600 660" fill="none" xmlns="http://www.w3.org/2000/svg">
-
-      <!-- ── L1: URBAN TOPOLOGY — faint city block suggestion ── -->
-      <line x1="0"   y1="110" x2="600" y2="110" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="0"   y1="220" x2="600" y2="220" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="0"   y1="330" x2="600" y2="330" stroke="#2B6CB0" stroke-width="0.35" opacity="0.06"/>
-      <line x1="0"   y1="440" x2="600" y2="440" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="0"   y1="550" x2="600" y2="550" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="100" y1="0"   x2="100" y2="660" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="210" y1="0"   x2="210" y2="660" stroke="#2B6CB0" stroke-width="0.35" opacity="0.06"/>
-      <line x1="340" y1="0"   x2="340" y2="660" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="460" y1="0"   x2="460" y2="660" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <line x1="560" y1="0"   x2="560" y2="660" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <!-- City block outlines in corners and edges -->
-      <rect x="8"   y="8"   width="82" height="90" stroke="#2B6CB0" stroke-width="0.4" opacity="0.09"/>
-      <rect x="12"  y="12"  width="34" height="38" stroke="#2B6CB0" stroke-width="0.3" opacity="0.07"/>
-      <rect x="50"  y="12"  width="36" height="38" stroke="#2B6CB0" stroke-width="0.3" opacity="0.07"/>
-      <rect x="12"  y="54"  width="74" height="40" stroke="#2B6CB0" stroke-width="0.3" opacity="0.07"/>
-      <rect x="518" y="8"   width="74" height="90" stroke="#2B6CB0" stroke-width="0.4" opacity="0.08"/>
-      <rect x="522" y="12"  width="66" height="82" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="8"   y="568" width="82" height="84" stroke="#2B6CB0" stroke-width="0.4" opacity="0.08"/>
-      <rect x="12"  y="572" width="36" height="76" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="52"  y="572" width="34" height="36" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="518" y="568" width="74" height="84" stroke="#2B6CB0" stroke-width="0.4" opacity="0.08"/>
-      <rect x="110" y="118" width="88" height="88" stroke="#2B6CB0" stroke-width="0.35" opacity="0.08"/>
-      <rect x="114" y="122" width="36" height="36" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="154" y="122" width="40" height="80" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="114" y="162" width="36" height="40" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="420" y="118" width="88" height="88" stroke="#2B6CB0" stroke-width="0.35" opacity="0.08"/>
-      <rect x="424" y="122" width="80" height="36" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="424" y="162" width="36" height="40" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="464" y="162" width="40" height="40" stroke="#2B6CB0" stroke-width="0.3" opacity="0.06"/>
-      <rect x="110" y="452" width="88" height="88" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <rect x="420" y="452" width="88" height="88" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <rect x="216" y="8"   width="116" height="88" stroke="#2B6CB0" stroke-width="0.35" opacity="0.07"/>
-      <rect x="220" y="12"  width="50"  height="80" stroke="#2B6CB0" stroke-width="0.3" opacity="0.05"/>
-      <rect x="274" y="12"  width="54"  height="38" stroke="#2B6CB0" stroke-width="0.3" opacity="0.05"/>
-
-      <!-- ── L2: SECONDARY INFORMATION MESH — scattered nodes + web ── -->
-      <circle cx="155" cy="175" r="2.5" stroke="#2B6CB0" stroke-width="0.9" opacity="0.35"/>
-      <circle cx="82"  cy="250" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="185" cy="285" r="2.5" stroke="#2B6CB0" stroke-width="0.9" opacity="0.32"/>
-      <circle cx="135" cy="385" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="78"  cy="435" r="2.5" stroke="#2C7A7B" stroke-width="0.9" opacity="0.32"/>
-      <circle cx="172" cy="465" r="2"   stroke="#2C7A7B" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="354" cy="145" r="2.5" stroke="#2B6CB0" stroke-width="0.9" opacity="0.35"/>
-      <circle cx="415" cy="172" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.3"/>
-      <circle cx="344" cy="245" r="2.5" stroke="#2B6CB0" stroke-width="0.9" opacity="0.32"/>
-      <circle cx="462" cy="265" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="515" cy="205" r="2.5" stroke="#2B6CB0" stroke-width="0.9" opacity="0.3"/>
-      <circle cx="522" cy="395" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="470" cy="500" r="2.5" stroke="#2C7A7B" stroke-width="0.9" opacity="0.32"/>
-      <circle cx="362" cy="505" r="2"   stroke="#2C7A7B" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="294" cy="465" r="2.5" stroke="#2C7A7B" stroke-width="0.9" opacity="0.3"/>
-      <circle cx="204" cy="162" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.28"/>
-      <circle cx="444" cy="365" r="2.5" stroke="#2B6CB0" stroke-width="0.9" opacity="0.3"/>
-      <circle cx="152" cy="578" r="2"   stroke="#2C7A7B" stroke-width="0.8" opacity="0.25"/>
-      <circle cx="476" cy="590" r="2"   stroke="#2C7A7B" stroke-width="0.8" opacity="0.25"/>
-      <circle cx="314" cy="582" r="2.5" stroke="#2C7A7B" stroke-width="0.9" opacity="0.28"/>
-      <circle cx="258" cy="195" r="2"   stroke="#2B6CB0" stroke-width="0.8" opacity="0.25"/>
-      <circle cx="385" cy="410" r="2"   stroke="#2C7A7B" stroke-width="0.8" opacity="0.28"/>
-      <!-- Mesh connections -->
-      <line x1="155" y1="175" x2="204" y2="162" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="155" y1="175" x2="82"  y2="250" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.18"/>
-      <line x1="155" y1="175" x2="185" y2="285" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.18"/>
-      <line x1="204" y1="162" x2="354" y2="145" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="354" y1="145" x2="415" y2="172" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="415" y1="172" x2="515" y2="205" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.18"/>
-      <line x1="344" y1="245" x2="462" y2="265" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="462" y1="265" x2="515" y2="205" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.18"/>
-      <line x1="82"  y1="250" x2="185" y2="285" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.17"/>
-      <line x1="82"  y1="250" x2="135" y2="385" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.16"/>
-      <line x1="135" y1="385" x2="78"  y2="435" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="78"  y1="435" x2="172" y2="465" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="172" y1="465" x2="152" y2="578" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.17"/>
-      <line x1="444" y1="365" x2="522" y2="395" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="522" y1="395" x2="470" y2="500" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="470" y1="500" x2="362" y2="505" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="362" y1="505" x2="294" y2="465" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.2"/>
-      <line x1="294" y1="465" x2="172" y2="465" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.17"/>
-      <line x1="362" y1="505" x2="476" y2="590" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.16"/>
-      <line x1="314" y1="582" x2="152" y2="578" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.16"/>
-      <line x1="314" y1="582" x2="476" y2="590" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.16"/>
-      <line x1="258" y1="195" x2="344" y2="245" stroke="#2B6CB0" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.18"/>
-      <line x1="385" y1="410" x2="294" y2="465" stroke="#2C7A7B" stroke-width="0.42" stroke-dasharray="3 4" opacity="0.18"/>
-
-      <!-- ── L3: PRIMARY CROSS-CONNECTIONS between main branches ── -->
-      <line x1="110" y1="105" x2="392" y2="80"  stroke="#2C7A7B" stroke-width="0.6"  stroke-dasharray="6 4" opacity="0.28"/>
-      <line x1="440" y1="80"  x2="492" y2="200" stroke="#2C7A7B" stroke-width="0.55" stroke-dasharray="5 4" opacity="0.24"/>
-      <path d="M 492,200 Q 542,270 532,330"      stroke="#2C7A7B" stroke-width="0.55" stroke-dasharray="5 4" opacity="0.22" fill="none"/>
-      <line x1="532" y1="330" x2="492" y2="460" stroke="#2C7A7B" stroke-width="0.55" stroke-dasharray="5 4" opacity="0.24"/>
-      <line x1="492" y1="460" x2="432" y2="542" stroke="#2C7A7B" stroke-width="0.5"  stroke-dasharray="5 4" opacity="0.22"/>
-      <line x1="100" y1="492" x2="178" y2="542" stroke="#2C7A7B" stroke-width="0.5"  stroke-dasharray="5 4" opacity="0.22"/>
-      <line x1="110" y1="105" x2="90"  y2="492" stroke="#2B6CB0" stroke-width="0.45" stroke-dasharray="4 5" opacity="0.18"/>
-      <line x1="185" y1="285" x2="135" y2="385" stroke="#2B6CB0" stroke-width="0.45" stroke-dasharray="4 5" opacity="0.17"/>
-
-      <!-- ── L4: PRIMARY BRANCH ROUTES — 9 branches, varied routing ── -->
-      <!-- R1: INFORMATION ACCESS — up, left, up, left (3 bends) -->
-      <path d="M 265,332 V 212 H 158 V 132 H 110 V 105" stroke="#2B6CB0" stroke-width="1.1" opacity="0.65"/>
-      <!-- R2: DATA PIPELINES — up to hub then right, extends off canvas -->
-      <path d="M 265,332 V 182 H 392 V 80" stroke="#2B6CB0" stroke-width="1.1" opacity="0.65"/>
-      <line x1="392" y1="80" x2="600" y2="80" stroke="#2B6CB0" stroke-width="0.75" stroke-dasharray="9 5" opacity="0.38"/>
-      <!-- R3: AUTOMATION — right then up -->
-      <path d="M 265,332 H 382 V 202 H 492" stroke="#2B6CB0" stroke-width="1.1" opacity="0.65"/>
-      <!-- R4: SYSTEMS THINKING — straight right, broken at nodes -->
-      <line x1="265" y1="332" x2="532" y2="332" stroke="#2B6CB0" stroke-width="1.1" opacity="0.65"/>
-      <!-- R5: COMMUNITY IMPACT — diagonal leg then L -->
-      <path d="M 265,332 L 342,392 H 442 V 462 H 492" stroke="#2B6CB0" stroke-width="1.1" opacity="0.65"/>
-      <!-- R6: CIVIC TECHNOLOGY — right then down, 2 bends -->
-      <path d="M 265,332 H 362 V 492 H 432 V 545" stroke="#2B6CB0" stroke-width="1.0" opacity="0.6"/>
-      <!-- R7: EQUITY BY DESIGN — down then left -->
-      <path d="M 265,332 V 462 H 178 V 542" stroke="#2B6CB0" stroke-width="1.0" opacity="0.62"/>
-      <!-- R8: PUBLIC SERVICES — left then down, 3 bends -->
-      <path d="M 265,332 H 198 V 432 H 122 V 492" stroke="#2B6CB0" stroke-width="1.0" opacity="0.6"/>
-      <!-- R9: OPERATIONAL FRICTION — left with small jog -->
-      <path d="M 265,332 H 168 V 312 H 20" stroke="#2B6CB0" stroke-width="1.0" opacity="0.58"/>
-
-      <!-- ── RELAY SQUARES at bend points ── -->
-      <rect x="262" y="209" width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.62"/>
-      <rect x="155" y="129" width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.62"/>
-      <rect x="107" y="102" width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.62"/>
-      <rect x="389" y="77"  width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.62"/>
-      <rect x="379" y="329" width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.62"/>
-      <rect x="489" y="199" width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.62"/>
-      <rect x="439" y="459" width="6" height="6" stroke="#2B6CB0" stroke-width="0.9" opacity="0.6"/>
-      <rect x="359" y="329" width="6" height="6" stroke="#2B6CB0" stroke-width="0.8" opacity="0.56"/>
-      <rect x="359" y="489" width="6" height="6" stroke="#2B6CB0" stroke-width="0.8" opacity="0.56"/>
-      <rect x="175" y="459" width="6" height="6" stroke="#2B6CB0" stroke-width="0.8" opacity="0.56"/>
-      <rect x="195" y="329" width="6" height="6" stroke="#2B6CB0" stroke-width="0.8" opacity="0.56"/>
-      <rect x="119" y="429" width="6" height="6" stroke="#2B6CB0" stroke-width="0.8" opacity="0.56"/>
-      <rect x="165" y="309" width="6" height="6" stroke="#2B6CB0" stroke-width="0.8" opacity="0.52"/>
-      <!-- Midpoint diamonds -->
-      <path d="M 406,332 L 411,327 L 416,332 L 411,337 Z" stroke="#2B6CB0" stroke-width="0.85" opacity="0.55"/>
-      <path d="M 465,332 L 470,327 L 475,332 L 470,337 Z" stroke="#2B6CB0" stroke-width="0.85" opacity="0.52"/>
-      <path d="M 265,250 L 270,245 L 275,250 L 270,255 Z" stroke="#2B6CB0" stroke-width="0.8"  opacity="0.5"/>
-      <path d="M 301,391 L 306,386 L 311,391 L 306,396 Z" stroke="#2B6CB0" stroke-width="0.8"  opacity="0.5"/>
-
-      <!-- ── TERMINAL NODES ── -->
-      <circle cx="110" cy="105" r="5.5" stroke="#2B6CB0" stroke-width="1.3" opacity="0.72"/>
-      <circle cx="392" cy="80"  r="5.5" stroke="#2B6CB0" stroke-width="1.3" opacity="0.72"/>
-      <circle cx="492" cy="200" r="5.5" stroke="#2B6CB0" stroke-width="1.3" opacity="0.72"/>
-      <circle cx="532" cy="332" r="5.5" stroke="#2B6CB0" stroke-width="1.3" opacity="0.72"/>
-      <circle cx="492" cy="462" r="5.5" stroke="#2B6CB0" stroke-width="1.3" opacity="0.72"/>
-      <circle cx="432" cy="545" r="5"   stroke="#2B6CB0" stroke-width="1.2" opacity="0.68"/>
-      <circle cx="178" cy="542" r="5"   stroke="#2C7A7B" stroke-width="1.2" opacity="0.68"/>
-      <circle cx="122" cy="492" r="5"   stroke="#2C7A7B" stroke-width="1.2" opacity="0.68"/>
-      <circle cx="38"  cy="312" r="4"   stroke="#2B6CB0" stroke-width="1.0" opacity="0.42"/>
-      <circle cx="482" cy="80"  r="3.5" stroke="#2B6CB0" stroke-width="1.0" opacity="0.55"/>
-
-      <!-- ── CENTRAL HUB ── -->
-      <circle cx="265" cy="332" r="3.5" stroke="#2B6CB0" stroke-width="6"    opacity="0.82"/>
-      <circle cx="265" cy="332" r="14"  stroke="#2B6CB0" stroke-width="1.15"  opacity="0.64"/>
-      <circle cx="265" cy="332" r="26"  stroke="#2B6CB0" stroke-width="0.75"  opacity="0.4"/>
-      <circle cx="265" cy="332" r="40"  stroke="#2B6CB0" stroke-width="0.48"  opacity="0.22"/>
-
-      <!-- ── LABELS ── -->
-      <text x="104" y="94"  text-anchor="end"   font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.58" letter-spacing="0.1">INFORMATION</text>
-      <text x="104" y="106" text-anchor="end"   font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.58" letter-spacing="0.1">ACCESS</text>
-      <text x="400" y="68"  text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.58" letter-spacing="0.1">DATA PIPELINES</text>
-      <text x="500" y="194" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.58" letter-spacing="0.1">AUTOMATION</text>
-      <text x="540" y="327" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.58" letter-spacing="0.1">SYSTEMS</text>
-      <text x="540" y="339" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.58" letter-spacing="0.1">THINKING</text>
-      <text x="500" y="457" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2C7A7B" opacity="0.58" letter-spacing="0.1">COMMUNITY</text>
-      <text x="500" y="469" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2C7A7B" opacity="0.58" letter-spacing="0.1">IMPACT</text>
-      <text x="440" y="558" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2B6CB0" opacity="0.55" letter-spacing="0.1">CIVIC TECH</text>
-      <text x="188" y="550" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2C7A7B" opacity="0.55" letter-spacing="0.1">EQUITY BY</text>
-      <text x="188" y="562" text-anchor="start" font-family="Inter, sans-serif" font-size="8.5" fill="#2C7A7B" opacity="0.55" letter-spacing="0.1">DESIGN</text>
-      <text x="116" y="506" text-anchor="end"   font-family="Inter, sans-serif" font-size="8.5" fill="#2C7A7B" opacity="0.55" letter-spacing="0.1">PUBLIC</text>
-      <text x="116" y="518" text-anchor="end"   font-family="Inter, sans-serif" font-size="8.5" fill="#2C7A7B" opacity="0.55" letter-spacing="0.1">SERVICES</text>
-      <text x="18"  y="326" text-anchor="start" font-family="Inter, sans-serif" font-size="8"   fill="#2B6CB0" opacity="0.34" letter-spacing="0.08">OPERATIONAL</text>
-      <text x="18"  y="338" text-anchor="start" font-family="Inter, sans-serif" font-size="8"   fill="#2B6CB0" opacity="0.34" letter-spacing="0.08">FRICTION</text>
-
-      <!-- ── ARCHITECTURAL ANNOTATIONS ── -->
-      <path d="M 32,28 H 26 V 22"   stroke="#2B6CB0" stroke-width="0.6" opacity="0.28"/>
-      <path d="M 568,28 H 574 V 22" stroke="#2B6CB0" stroke-width="0.6" opacity="0.28"/>
-      <path d="M 32,632 H 26 V 638" stroke="#2B6CB0" stroke-width="0.6" opacity="0.28"/>
-      <path d="M 568,632 H 574 V 638" stroke="#2B6CB0" stroke-width="0.6" opacity="0.28"/>
-      <line x1="482" y1="618" x2="578" y2="618" stroke="#2B6CB0" stroke-width="0.7" opacity="0.28"/>
-      <line x1="482" y1="614" x2="482" y2="622" stroke="#2B6CB0" stroke-width="0.7" opacity="0.28"/>
-      <line x1="530" y1="616" x2="530" y2="620" stroke="#2B6CB0" stroke-width="0.5" opacity="0.2"/>
-      <line x1="578" y1="614" x2="578" y2="622" stroke="#2B6CB0" stroke-width="0.7" opacity="0.28"/>
-      <circle cx="202" cy="58"  r="6"  stroke="#2B6CB0" stroke-width="0.6" opacity="0.24"/>
-      <line x1="202" y1="64" x2="202" y2="88" stroke="#2B6CB0" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.16"/>
-      <circle cx="484" cy="582" r="6"  stroke="#2C7A7B" stroke-width="0.6" opacity="0.22"/>
-      <line x1="484" y1="576" x2="484" y2="564" stroke="#2C7A7B" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.15"/>
-      <line x1="342" y1="328" x2="342" y2="336" stroke="#2B6CB0" stroke-width="0.55" opacity="0.32"/>
-      <line x1="414" y1="328" x2="414" y2="336" stroke="#2B6CB0" stroke-width="0.55" opacity="0.32"/>
-      <line x1="468" y1="328" x2="468" y2="336" stroke="#2B6CB0" stroke-width="0.55" opacity="0.32"/>
-      <line x1="265" y1="250" x2="265" y2="258" stroke="#2B6CB0" stroke-width="0.5"  opacity="0.26"/>
-      <line x1="265" y1="412" x2="265" y2="420" stroke="#2B6CB0" stroke-width="0.5"  opacity="0.26"/>
-
-    </svg>
-  </div>
   <div class="hero-inner">
     <div class="hero-text">
       <div class="w-only" aria-hidden="true">
@@ -823,6 +666,17 @@
         </div>
       </div>
     </div>
+      <div class="arcade" id="arcade" role="region" aria-label="Snake game: every dot you eat unlocks a fact about me">
+        <div class="arc-top"><span class="arc-title"><span class="arc-led"></span>snake.exe</span><span class="arc-score">score <b id="arcScore">00</b><span class="arc-sep">·</span>hi <b id="arcHi">00</b></span></div>
+        <div class="arc-screen" id="arcScreen">
+          <canvas id="arcCanvas" aria-hidden="true"></canvas>
+          <button type="button" class="arc-start" id="arcStart"><span class="arc-big" id="arcBig">&#9654; press start</span><span class="arc-sub" id="arcSub">arrows or WASD &middot; swipe on a phone<br>every dot unlocks a fact about me</span></button>
+        </div>
+        <div class="arc-pad" id="arcPad">
+          <button type="button" data-dir="up" aria-label="Up">&#9650;</button><button type="button" data-dir="left" aria-label="Left">&#9664;</button><button type="button" data-dir="down" aria-label="Down">&#9660;</button><button type="button" data-dir="right" aria-label="Right">&#9654;</button>
+        </div>
+        <div class="arc-feed" id="arcFeed" aria-live="polite"><span class="arc-k" id="arcK">insert coin</span><p class="arc-v" id="arcV">12 facts are hiding in this grid.</p><div class="arc-pips" id="arcPips" aria-hidden="true"></div></div>
+      </div>
   </div>
   <div class="hero-scroll"><div class="scroll-line"></div><span>scroll</span></div>
 </section>
@@ -2008,6 +1862,261 @@
     document.body.appendChild(s);
     s.addEventListener('animationend', () => s.remove());
   });
+</script>
+<script>
+/* ── ARCADE: snake in the hero. Each dot unlocks a fact. ── */
+(() => {
+  const box = document.getElementById('arcade');
+  if (!box) return;
+  const cv = document.getElementById('arcCanvas'), ctx = cv.getContext('2d');
+  const screen = document.getElementById('arcScreen'), startBtn = document.getElementById('arcStart');
+  const big = document.getElementById('arcBig'), sub = document.getElementById('arcSub');
+  const scoreEl = document.getElementById('arcScore'), hiEl = document.getElementById('arcHi');
+  const feed = document.getElementById('arcFeed'), kEl = document.getElementById('arcK'), vEl = document.getElementById('arcV'), pipsEl = document.getElementById('arcPips');
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 17;
+  const gh = { commits: '180+', repos: '30' };
+
+  // Every fact here is already true elsewhere on the site. Keep it that way.
+  const FACTS = [
+    ['clients', () => '10+ small businesses and nonprofits helped with custom software.'],
+    ['github', () => gh.commits + ' commits pushed to public GitHub repos.'],
+    ['right now', () => '2 live client engagements: a storefront rebuild and a property intelligence platform.'],
+    ['interested in', () => 'AI adoption inside organizations: how real teams actually start using it.'],
+    ['repos', () => gh.repos + ' public repos, from a Unix shell in C to an offline-first safety map.'],
+    ['interested in', () => 'Information accessibility and civic tech.'],
+    ['team ship', () => '12 weeks, about 8 people, one nonprofit site built for slow rural connections.'],
+    ['builds for', () => 'People on bad Wi-Fi. Two projects designed for when the network drops.'],
+    ['stack', () => 'Python · TypeScript · SQL · PostGIS · Claude API'],
+    ['writes', () => 'Essays on Medium for the systems, letters on Substack for the feelings.'],
+    ['case files', () => '7 case files on this site. Flip to Technical for the deep dive.'],
+    ['based in', () => 'San Antonio, Texas.']
+  ];
+  const seen = new Set();
+  pipsEl.innerHTML = FACTS.map(() => '<i></i>').join('');
+
+  // live GitHub numbers, cached for the visit; the fallbacks stay if anything fails
+  (async () => {
+    try {
+      const c = JSON.parse(sessionStorage.getItem('ghStats') || 'null');
+      if (c) { Object.assign(gh, c); return; }
+    } catch (e) {}
+    try {
+      const [u, q] = await Promise.all([
+        fetch('https://api.github.com/users/shruthisenthilarasu').then(r => r.ok ? r.json() : null),
+        fetch('https://api.github.com/search/commits?q=author:shruthisenthilarasu&per_page=1', { headers: { Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : null)
+      ]);
+      if (u && Number.isFinite(u.public_repos)) gh.repos = String(u.public_repos);
+      if (q && Number.isFinite(q.total_count) && q.total_count > 0) gh.commits = q.total_count.toLocaleString();
+      try { sessionStorage.setItem('ghStats', JSON.stringify(gh)); } catch (e) {}
+    } catch (e) {}
+  })();
+
+  let hi = 0;
+  try { hi = parseInt(localStorage.getItem('snakeHi') || '0', 10) || 0; } catch (e) {}
+  const pad2 = n => String(n).padStart(2, '0');
+  hiEl.textContent = pad2(hi);
+
+  const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  let mode = 'attract', snake, dir, queue, food, score, tick, acc = 0, last = 0, raf = 0, visible = true;
+
+  function reset() {
+    const m = Math.floor(N / 2);
+    snake = [{ x: m - 2, y: m }, { x: m - 3, y: m }, { x: m - 4, y: m }];
+    dir = 'right'; queue = []; score = 0; placeFood();
+    scoreEl.textContent = '00';
+  }
+  function occupied(x, y) { return snake.some(p => p.x === x && p.y === y); }
+  function placeFood() {
+    let x, y, n = 0;
+    do { x = Math.floor(Math.random() * N); y = Math.floor(Math.random() * N); } while (occupied(x, y) && ++n < 500);
+    food = { x, y };
+  }
+  const opposite = (a, b) => DIRS[a][0] === -DIRS[b][0] && DIRS[a][1] === -DIRS[b][1];
+  function safe(d) {
+    const h = snake[0], nx = h.x + DIRS[d][0], ny = h.y + DIRS[d][1];
+    if (nx < 0 || ny < 0 || nx >= N || ny >= N) return false;
+    return !snake.slice(0, -1).some(p => p.x === nx && p.y === ny);
+  }
+  function autopilot() {
+    const h = snake[0];
+    const opts = Object.keys(DIRS).filter(d => !opposite(d, dir) && safe(d));
+    if (!opts.length) return null;
+    opts.sort((a, b) => {
+      const da = Math.abs(h.x + DIRS[a][0] - food.x) + Math.abs(h.y + DIRS[a][1] - food.y);
+      const db = Math.abs(h.x + DIRS[b][0] - food.x) + Math.abs(h.y + DIRS[b][1] - food.y);
+      return da - db || (a === dir ? -1 : b === dir ? 1 : 0);
+    });
+    return opts[0];
+  }
+
+  function step() {
+    if (mode === 'attract') {
+      const d = autopilot();
+      if (!d) { reset(); return; }
+      dir = d;
+    } else if (queue.length) dir = queue.shift();
+    const h = snake[0], nx = h.x + DIRS[dir][0], ny = h.y + DIRS[dir][1];
+    const ate = nx === food.x && ny === food.y;
+    if (!safe(dir) && !(ate)) { if (mode === 'play') return gameOver(); reset(); return; }
+    snake.unshift({ x: nx, y: ny });
+    if (ate) {
+      if (mode === 'play') {
+        score++; scoreEl.textContent = pad2(score);
+        tick = Math.max(68, tick - 4);
+        reveal();
+      } else if (snake.length > 14) snake.pop();
+      placeFood();
+    } else snake.pop();
+  }
+
+  function reveal() {
+    let i = FACTS.findIndex((_, j) => !seen.has(j));
+    if (i === -1) {
+      kEl.textContent = '100% unlocked';
+      vEl.innerHTML = 'You know a lot about me now. <a href="#contact">Let’s build something →</a>';
+    } else {
+      seen.add(i);
+      kEl.textContent = '+1 · ' + FACTS[i][0];
+      vEl.textContent = FACTS[i][1]();
+      pipsEl.children[i].classList.add('on');
+    }
+    feed.classList.remove('pop'); void feed.offsetWidth; feed.classList.add('pop');
+  }
+
+  function gameOver() {
+    mode = 'over';
+    box.classList.remove('playing');
+    if (score > hi) { hi = score; hiEl.textContent = pad2(hi); try { localStorage.setItem('snakeHi', String(hi)); } catch (e) {} }
+    big.textContent = '↻ play again';
+    sub.innerHTML = 'game over · score ' + pad2(score) + '<br>' + seen.size + ' of ' + FACTS.length + ' facts unlocked';
+    draw();
+  }
+
+  function start() {
+    reset(); mode = 'play'; tick = 125; acc = 0;
+    box.classList.add('playing');
+    if (!seen.size) { kEl.textContent = 'go!'; vEl.textContent = 'Eat the teal dots.'; }
+    screen.focus({ preventScroll: true });
+    loop();
+  }
+  function pause(reason) {
+    if (mode !== 'play') return;
+    mode = 'paused';
+    box.classList.remove('playing');
+    big.textContent = '▶ resume';
+    sub.innerHTML = reason + '<br>score ' + pad2(score);
+    draw();
+  }
+  function resume() { mode = 'play'; box.classList.add('playing'); acc = 0; screen.focus({ preventScroll: true }); loop(); }
+
+  startBtn.addEventListener('click', () => (mode === 'paused' ? resume() : start()));
+
+  function turn(d) {
+    if (mode !== 'play') return;
+    const lastDir = queue.length ? queue[queue.length - 1] : dir;
+    if (d === lastDir || opposite(d, lastDir) || queue.length > 2) return;
+    queue.push(d);
+  }
+  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
+  addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    if (mode === 'play') {
+      if (KEYS[e.key]) { e.preventDefault(); turn(KEYS[e.key]); }
+      else if (e.key === 'Escape' || e.key === 'p') pause('paused');
+      return;
+    }
+    // arrow keys only start the game when the arcade itself has focus, so they keep scrolling the page otherwise
+    if (KEYS[e.key] && box.contains(document.activeElement) && e.key.startsWith('Arrow')) {
+      e.preventDefault(); mode === 'paused' ? resume() : start(); turn(KEYS[e.key]);
+    }
+  });
+  screen.tabIndex = -1;
+
+  let t0 = null;
+  screen.addEventListener('touchstart', e => { if (mode === 'play') { const t = e.touches[0]; t0 = [t.clientX, t.clientY]; } }, { passive: true });
+  screen.addEventListener('touchmove', e => { if (mode === 'play') e.preventDefault(); }, { passive: false });
+  screen.addEventListener('touchend', e => {
+    if (!t0 || mode !== 'play') return;
+    const t = e.changedTouches[0], dx = t.clientX - t0[0], dy = t.clientY - t0[1]; t0 = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+  document.getElementById('arcPad').addEventListener('click', e => {
+    const b = e.target.closest('[data-dir]'); if (!b) return;
+    if (mode !== 'play') { mode === 'paused' ? resume() : start(); }
+    turn(b.dataset.dir);
+  });
+
+  // drawing
+  let S = 0;
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width) return;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.width * dpr);
+    S = cv.width / N; draw();
+  }
+  function draw(now) {
+    if (!S) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = 'rgba(44,122,123,0.09)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 1; i < N; i++) { const p = Math.round(i * S) + 0.5; ctx.moveTo(p, 0); ctx.lineTo(p, cv.height); ctx.moveTo(0, p); ctx.lineTo(cv.width, p); }
+    ctx.stroke();
+    const dim = mode === 'attract' ? 0.6 : 1;
+    // food: a teal diamond, like the relay nodes that used to live here
+    const fx = (food.x + 0.5) * S, fy = (food.y + 0.5) * S, pulse = REDUCE || !now ? 0 : (Math.sin(now / 260) + 1) / 2;
+    ctx.globalAlpha = dim * (0.18 + 0.2 * pulse);
+    ctx.strokeStyle = '#2C7A7B'; ctx.beginPath(); ctx.arc(fx, fy, S * (0.55 + 0.15 * pulse), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = dim; ctx.fillStyle = '#2C7A7B';
+    ctx.beginPath(); ctx.moveTo(fx, fy - S * 0.34); ctx.lineTo(fx + S * 0.34, fy); ctx.lineTo(fx, fy + S * 0.34); ctx.lineTo(fx - S * 0.34, fy); ctx.closePath(); ctx.fill();
+    // snake
+    const g = Math.max(1, S * 0.1);
+    snake.forEach((p, i) => {
+      ctx.globalAlpha = dim * (i === 0 ? 1 : Math.max(0.35, 0.9 - i * 0.03));
+      ctx.fillStyle = i === 0 ? '#1F4E85' : '#2B6CB0';
+      const r = Math.min(4, S * 0.22);
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(p.x * S + g, p.y * S + g, S - 2 * g, S - 2 * g, r); else ctx.rect(p.x * S + g, p.y * S + g, S - 2 * g, S - 2 * g);
+      ctx.fill();
+    });
+    // eyes on the head
+    const h = snake[0], [dx, dy] = DIRS[dir];
+    ctx.globalAlpha = dim; ctx.fillStyle = '#fff';
+    const cx = (h.x + 0.5) * S + dx * S * 0.15, cy = (h.y + 0.5) * S + dy * S * 0.15, o = S * 0.17, er = Math.max(1, S * 0.07);
+    [[-1], [1]].forEach(([k]) => { ctx.beginPath(); ctx.arc(cx + (dy ? k * o : 0), cy + (dx ? k * o : 0), er, 0, Math.PI * 2); ctx.fill(); });
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() {
+    cancelAnimationFrame(raf);
+    last = 0;
+    const frame = now => {
+      if (!visible || document.hidden) { raf = 0; return; }
+      if (!last) last = now;
+      acc += Math.min(250, now - last); last = now;
+      const t = mode === 'attract' ? 150 : tick;
+      if (mode === 'attract' || mode === 'play') while (acc >= t) { acc -= t; step(); if (mode !== 'play' && mode !== 'attract') break; }
+      draw(now);
+      if (mode === 'attract' || mode === 'play') raf = requestAnimationFrame(frame); else raf = 0;
+    };
+    raf = requestAnimationFrame(frame);
+  }
+
+  reset();
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (!visible) pause('paused while you scrolled');
+    else if (mode === 'attract' && !REDUCE) loop();
+  }, { threshold: 0.25 }).observe(box);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause('paused');
+    else if (mode === 'attract' && visible && !REDUCE) loop();
+  });
+  if (!REDUCE) loop(); else size();
+})();
 </script>
 </body>
 </html>
