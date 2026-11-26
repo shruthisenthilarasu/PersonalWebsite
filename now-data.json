@@ -1,16 +1,16 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-11-26",
   "reading": {
     "title": "All About Love",
     "author": "bell hooks",
-    "progress": 40,
+    "progress": 68,
     "note": "",
     "cover": "/covers/all-about-love.jpg",
     "color": "#f2c94c"
   },
   "writing": {
-    "title": "Monkey See, Monkey Do",
-    "status": "out now on Substack, Nov 11"
+    "title": "The Moon Asks You Something Shruthi",
+    "status": ""
   },
   "building": {
     "title": "AI UGC content for a client",
@@ -73,8 +73,16 @@
   },
   "quotes": [],
   "picks": [],
-  "thinking": "The time I was analyzing Sam Altman and Dario Amodei refusing to hold hands at Modi's AI summit. 😭",
-  "watching": "Dorothy, a Karthik Subbaraj film",
+  "thinking": {
+    "text": "Nvidia: money, power and influence overriding a free market and political governance.",
+    "url": "https://www.washingtonpost.com/technology/interactive/2026/11/24/nvidias-jensen-huang-two-weeks-that-rocked-us-capitalism/",
+    "source": "The Washington Post"
+  },
+  "watching": {
+    "text": "A Mosquito in the Ear, a Nicola Rinciari film",
+    "url": "https://tv.apple.com/us/movie/a-mosquito-in-the-ear/umc.cmc.5zu9g4d70ljpb2k99htv0ekog",
+    "source": "Apple TV"
+  },
   "albums": [
     {
       "title": "Did you know that there's a tunnel under Ocean Blvd",

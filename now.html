@@ -257,6 +257,8 @@
   .atnote:nth-child(2) .who{color:var(--blue)}
   .atnote .who i{color:var(--soft); font-style:normal}
   .atnote p{margin:6px 0 0; font-size:25px; line-height:1.15}
+  .atnote .notelink{display:inline-block; margin-top:10px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; color:var(--soft); text-decoration:none; border-bottom:1px dashed currentColor; padding-bottom:1px}
+  .atnote .notelink:hover{color:var(--ink)}
 
   footer{margin-top:56px; text-align:center; color:var(--soft); font-size:14px}
   footer .hand{font-size:23px; color:var(--teal); display:block; margin-bottom:4px}
@@ -566,11 +568,15 @@
           <header class="mast">
             <p class="mastline"><span id="paperDate">Today</span><span>Living room edition</span></p>
             <h3 class="masthead" id="news-h">The Living Room Times</h3>
-            <p class="mastline"><span>Tech &amp; business, mostly</span><span id="paperWx">Free, obviously</span></p>
+            <p class="mastline"><span>The country, then the tech</span><span id="paperWx">Free, obviously</span></p>
           </header>
           <div id="picksWrap" hidden>
             <p class="sub">Picked by me</p>
             <ul class="links" id="picks"></ul>
+          </div>
+          <div id="usWrap" hidden>
+            <p class="sub">Across the U.S. &middot; via NPR</p>
+            <ul class="links" id="us"></ul>
           </div>
           <div id="hnWrap" hidden>
             <p class="sub" id="hnSub">Off the Hacker News wire</p>
@@ -784,6 +790,21 @@
 
   const safeUrl = u => /^https?:\/\//i.test(u || '');
 
+  // an @shruthi note: plain text, or {text, url, source} with a little link underneath
+  function note(id, v, empty, verb){
+    const el = $(id);
+    const o = typeof v === 'string' ? { text: v } : (v || {});
+    el.textContent = o.text || empty;
+    if (o.text && safeUrl(o.url)){
+      let host = o.source || '';
+      if (!host){ try{ host = new URL(o.url).hostname.replace(/^www\./,''); }catch(e){} }
+      const a = document.createElement('a');
+      a.className = 'notelink'; a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = verb + ' → ' + host;
+      el.insertAdjacentElement('afterend', a);
+    }
+  }
+
   function makeLink(item, linkText, src, take){
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -857,6 +878,24 @@
     picks.forEach(p => $('picks').appendChild(makeLink(p.url, p.title, p.source, p.take)));
   }
 
+  // U.S. news that isn't tech or business, via our own /api/news (NPR's feed has no CORS)
+  async function loadUS(){
+    try{
+      const r = await fetch('/api/news');
+      if (!r.ok) throw 0;
+      const d = await r.json();
+      const ok = (d.items || []).filter(i => i && i.title && /^https:\/\/(www\.)?npr\.org\//.test(i.url));
+      if (!ok.length) throw 0;
+      ok.forEach(i => {
+        let when = '';
+        try{ when = new Date(i.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }catch(e){}
+        $('us').appendChild(makeLink(i.url, i.title, ['npr.org', when].filter(Boolean).join(' · ')));
+      });
+      $('usWrap').hidden = false;
+      $('newsCard').hidden = false;
+    }catch(e){}
+  }
+
   async function loadHN(){
     try{
       const ids = await (await fetch('https://hacker-news.firebaseio.com/v0/topstories.json')).json();
@@ -871,7 +910,7 @@
       });
       $('hnWrap').hidden = false;
     }catch(e){
-      if ($('picksWrap').hidden) $('newsCard').hidden = true;
+      if ($('picksWrap').hidden && $('usWrap').hidden) $('newsCard').hidden = true;
     }
   }
 
@@ -1181,8 +1220,8 @@
     renderAlbums(d.albums);
     renderQuotes(d.quotes);
     renderPicks(d.picks);
-    $('thinking').textContent = d.thinking || 'nothing yet, which is suspicious';
-    $('watching').textContent = d.watching || 'the ceiling, mostly';
+    note('thinking', d.thinking, 'nothing yet, which is suspicious', 'read');
+    note('watching', d.watching, 'the ceiling, mostly', 'watch');
     if (d.updated){
       const dt = new Date(d.updated + 'T12:00:00');
       if (!isNaN(dt)) $('updated').textContent = 'books & notes last tidied ' + dt.toLocaleDateString(undefined,{month:'long',day:'numeric'});
@@ -1256,6 +1295,7 @@
   deliverPaper();
   setupBrew();
   loadNow();
+  loadUS();
   loadHN();
   pollMusic();
   if (!DEMO) setInterval(() => { if (!document.hidden) pollMusic(); }, POLL_MS);
